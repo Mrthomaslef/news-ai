@@ -1,6 +1,6 @@
 // Fichier généré automatiquement par scripts/build_data.py — Ne pas modifier à la main
 window.NEWS_AI_DATA = {
-  "builtAt": "2026-11-04T21:45:29Z",
+  "builtAt": "2026-12-26T07:14:12Z",
   "categories": [
     {
       "id": "rl_reasoning_methods",
@@ -232,13 +232,13 @@ window.NEWS_AI_DATA = {
       "prodUrl": "http://localhost:3000",
       "githubUrl": null,
       "stack": "Next.js 15 • React 19 • better-sqlite3 • GoCardless DSP2 • RPC EVM / DeFiLlama • Collectr",
-      "summary": "Suivi local unifié du patrimoine sur 3 piliers : Crédit Mutuel, MetaMask & Ledger (6 chaînes EVM) et scellés/cartes Pokémon.",
+      "summary": "Suivi local unifié du patrimoine sur plusieurs comptes et collections.",
       "aiOpportunities": [
         {
           "title": "Text-to-SQL sécurisé par grammaire SQLite en lecture seule & Snapshots temporels",
           "impact": "Quick Win",
           "detail": "Interroger ta base `data/finance.db` en langage naturel ou via des vues analytiques SQLite déterministes (taux d'épargne mensuel, exposition Cold vs Hot Wallet, plus-values Collectr) sans qu'aucune donnée bancaire ne sorte de ton Mac.",
-          "prompt": "Dans /Users/thomaslefevre/.t3/projects/finance, ajoute une table SQLite `net_worth_snapshots` qui enregistre automatiquement l'historique quotidien des 3 piliers (Crédit Mutuel, Wallets EVM, Collectr Pokémon) ainsi qu'un moteur de catégorisation automatique des transactions Crédit Mutuel."
+          "prompt": "Dans /Users/thomaslefevre/.t3/projects/finance, ajoute une table SQLite `net_worth_snapshots` qui enregistre automatiquement l'historique quotidien des 3 piliers  ainsi qu'un moteur de catégorisation automatique des transactions bancaires."
         }
       ]
     },
@@ -270,7 +270,7 @@ window.NEWS_AI_DATA = {
       "prodUrl": "https://mrthomaslef.github.io/agenda-famille/",
       "githubUrl": "https://github.com/Mrthomaslef/agenda-famille",
       "stack": "PWA • Python Sync (`sync_family_agenda.py`, `process_takeout.py`) • ESP32-S3 AMOLED (`xiaozhi`)",
-      "summary": "Outils familiaux : planning partagé Marie & Thomas + gardes Cochin + Mabrouka, paie AssMat Pajemploi, tri Google Photos APFS et compagnon vocal ESP32.",
+      "summary": "Outils familiaux : planning partagé, paie d'assistante maternelle, tri Google Photos APFS et compagnon vocal ESP32.",
       "aiOpportunities": [
         {
           "title": "Serveur MCP WebSocket local pour ton boîtier `xiaozhi-esp32-amoled-1.8`",
