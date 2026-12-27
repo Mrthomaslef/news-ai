@@ -72,9 +72,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
       color: var(--brand);
       background: var(--surface-2);
       transition: height .2s ease, opacity .2s ease;
@@ -83,13 +80,8 @@
     }
     .ptr-bar.pulling { transition: none; border-bottom: 1px solid var(--line); }
     .ptr-bar.refreshing { height: 46px !important; opacity: 1 !important; border-bottom: 1px solid var(--line); }
-    .ptr-arrow { display: inline-block; transition: transform .18s ease; }
-    .ptr-spinner {
-      width: 15px; height: 15px; border: 2px solid var(--line); border-top-color: var(--brand);
-      border-radius: 50%; display: none;
-    }
-    .ptr-bar.refreshing .ptr-spinner { display: inline-block; animation: spin .65s linear infinite; }
-    .ptr-bar.refreshing .ptr-arrow { display: none; }
+    .ptr-arrow { display: inline-block; font-size: 20px; line-height: 1; }
+    .ptr-bar.refreshing .ptr-arrow { animation: spin .65s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ---------- En-tête minimaliste ---------- */
@@ -506,10 +498,8 @@
 </head>
 <body>
   <!-- Pull-to-Refresh -->
-  <div class="ptr-bar" id="ptrBar">
-    <span class="ptr-arrow" id="ptrArrow">↓</span>
-    <span class="ptr-spinner" id="ptrSpinner"></span>
-    <span id="ptrText">Tirer pour actualiser</span>
+  <div class="ptr-bar" id="ptrBar" aria-hidden="true">
+    <span class="ptr-arrow" id="ptrArrow">↻</span>
   </div>
 
   <!-- En-tête épuré -->
@@ -870,12 +860,10 @@
       } catch {}
       renderTabs();
       render();
-      document.getElementById('ptrText').textContent = 'À jour ✓';
     }
 
     function setupPullToRefresh() {
       const ptrBar = document.getElementById('ptrBar');
-      const ptrText = document.getElementById('ptrText');
       const ptrArrow = document.getElementById('ptrArrow');
       let startY = 0, pullDist = 0, isPulling = false, isRefreshing = false;
       const THRESHOLD = 64;
@@ -894,8 +882,7 @@
             ptrBar.classList.add('pulling');
             ptrBar.style.height = `${pullDist}px`;
             ptrBar.style.opacity = String(Math.min(1, pullDist / THRESHOLD));
-            ptrArrow.style.transform = pullDist >= THRESHOLD ? 'rotate(180deg)' : 'rotate(0deg)';
-            ptrText.textContent = pullDist >= THRESHOLD ? 'Relâcher pour actualiser' : 'Tirer pour actualiser';
+            ptrArrow.style.transform = `rotate(${Math.min(1, pullDist / THRESHOLD) * 360}deg)`;
           }
         }
       };
@@ -907,7 +894,6 @@
           isRefreshing = true;
           if (navigator.vibrate) navigator.vibrate(12);
           ptrBar.classList.add('refreshing');
-          ptrText.textContent = 'Actualisation...';
           await refreshData();
           setTimeout(() => {
             ptrBar.classList.remove('refreshing');

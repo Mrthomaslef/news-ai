@@ -2,7 +2,7 @@
 
 # News AI — Veille Technique IA & Implantation Workflow (`@Mrthomaslef`)
 
-Portail de veille technique sur les **avancées en Intelligence Artificielle** et **guide d'implantation directe** dans l'écosystème de projets de **Thomas Lefèvre** (Radiologie Ostéo-Articulaire & Interventionnelle à l'Hôpital Cochin, Biblio, Second Brain Obsidian, PatrimoineOS & Outils Quotidien).
+Portail de veille technique sur les **avancées en Intelligence Artificielle** et **guide d'implantation directe** dans l'écosystème de projets de **Thomas Lefevre** (Radiologie Ostéo-Articulaire & Interventionnelle à l'Hôpital Cochin, Biblio, Second Brain Obsidian, PatrimoineOS & Outils Quotidien).
 
 ---
 
